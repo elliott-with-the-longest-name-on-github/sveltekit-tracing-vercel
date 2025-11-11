@@ -69,6 +69,10 @@ You don't need to do this, but if you're suspicious you're holding something wro
    sdk.start();
    ```
 
-   You'll have to install the missing packages.
+   You'll have to install the missing packages, which can be done by running
 
-5. You should now be able to navigate around your dev server and view any traces emitted in the Jaeger UI.
+   ```bash
+   pnpm add -D @opentelemetry/sdk-node @opentelemetry/auto-instrumentations-node @opentelemetry/exporter-trace-otlp-proto import-in-the-middle
+   ```
+
+6. You should now be able to navigate around your dev server and view any traces emitted in the Jaeger UI.
