@@ -10,9 +10,13 @@ export const getMessage = query(() => {
   });
 });
 
+let inflight = Promise.resolve();
 
 export const increment = command(async () => {
-  await new Promise((resolve) => setTimeout(resolve, 1000));
-  count++;
-  await getMessage().refresh();
+  inflight = inflight.then(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    count++;
+    await getMessage().refresh();
+  });
+  return inflight;
 });
